@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>For Ananya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #1a0f1e;
+      --bg-soft: #2a1830;
+      --rose: #f4a4c0;
+      --rose-light: #ffd6e8;
+      --gold: #e8c49a;
+      --text: #fce8f0;
+      --muted: #c9a8b8;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: "Outfit", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(244, 164, 192, 0.15), transparent),
+        radial-gradient(ellipse 60% 50% at 80% 90%, rgba(232, 196, 154, 0.1), transparent),
+        var(--bg);
+      z-index: 0;
+    }
+
+    .app {
+      position: fixed;
+      z-index: 1;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      margin: 0;
+    }
+
+    .dots {
+      position: fixed;
+      bottom: max(28px, calc(16px + env(safe-area-inset-bottom)));
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: background 0.3s, transform 0.3s;
+    }
+    .dot.active {
+      background: var(--rose);
+      transform: scale(1.3);
+    }
+
+    .screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      padding: 24px;
+      text-align: center;
+      animation: fadeUp 0.7s ease;
+      overflow: hidden;
+      display: flex !important;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      z-index: -1;
+      pointer-events: none !important;
+    }
+    .screen.active { 
+      visibility: visible !important;
+      opacity: 1 !important;
+      z-index: 5;
+      pointer-events: auto !important;
+    }
+
+    .screen[data-step="0"] {
+      position: fixed;
+      background-image: url('https://raw.githubusercontent.com/dummyrepo-sketch/images/main/WhatsApp%20Image%202026-06-13%20at%2014.01.09.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Mobile: full background with overlay */
+    .screen[data-step="0"]::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 30%;
+      background: linear-gradient(to bottom, rgba(26, 15, 30, 0.85), rgba(26, 15, 30, 0.4));
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .screen[data-step="0"]::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 30%;
+      background: linear-gradient(to top, rgba(26, 15, 30, 0.85), rgba(26, 15, 30, 0.4));
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .screen[data-step="0"] > * {
+      position: relative;
+      z-index: 1;
+      pointer-events: auto;
+    }
+
+    .screen[data-step="0"] > .eyebrow,
+    .screen[data-step="0"] > h1,
+    .screen[data-step="0"] > p:first-of-type {
+      padding-top: 24px;
+    }
+
+    .screen[data-step="0"] > .btn {
+      padding-bottom: 24px;
+      cursor: pointer;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.4rem, 8vw, 3.6rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--rose-light);
+    }
+
+    p {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 420px;
+      margin: 0 auto 28px;
+    }
+
+    .letter {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(244, 164, 192, 0.2);
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: left;
+      margin-bottom: 28px;
+    }
+    .letter p {
+      margin: 0 0 14px;
+      max-width: none;
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .letter p:last-child { margin-bottom: 0; }
+    .letter .sign {
+      margin-top: 20px;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--rose);
+      text-align: right;
+    }
+
+    .love-list {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 28px;
+    }
+    .love-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.98rem;
+      color: var(--text);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .love-list li span:first-child { flex-shrink: 0; }
+
+    .screen:not([data-step="0"]) {
+      justify-content: flex-start;
+      padding-top: max(16px, env(safe-area-inset-top));
+      padding-bottom: max(56px, calc(40px + env(safe-area-inset-bottom)));
+    }
+
+    .screen-body {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      max-width: 480px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .screen-footer {
+      flex-shrink: 0;
+      margin-top: 12px;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 11;
+    }
+
+    .screen[data-step="2"] h1 {
+      font-size: clamp(1.9rem, 6.5vw, 2.8rem);
+      margin-bottom: 10px;
+    }
+
+    .screen[data-step="2"] p {
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+
+    .screen[data-step="2"] .eyebrow {
+      margin-bottom: 10px;
+    }
+
+    .screen[data-step="2"] .gallery {
+      width: min(280px, 88vw);
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .gallery-item {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-soft);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .countdown-box {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 16px 20px;
+      min-width: 72px;
+    }
+    .countdown-box .num {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2rem;
+      color: var(--rose-light);
+      line-height: 1;
+    }
+    .countdown-box .label {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .btn {
+      font-family: "Outfit", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #e87aaa, #c96b9a);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 36px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 24px rgba(232, 122, 170, 0.35);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(232, 122, 170, 0.45); }
+    .btn:active { transform: translateY(0); }
+
+    .heart-big {
+      font-size: 3rem;
+      margin-bottom: 12px;
+      animation: pulse 2s ease infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .final-msg {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--rose-light);
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+
+    <!-- A: Birthday -->
+    <section class="screen active" data-step="0">
+      <div class="eyebrow">Happy Birthday</div>
+      <h1>Happy Birthday,<br /><em>Ananya</em></h1>
+      <p>My cutiepie patotie babygurl, This is for you❤️</p>
+      <button class="btn" data-next>Open it</button>
+    </section>
+
+    <!-- B: Love -->
+    <section class="screen" data-step="1">
+      <div class="screen-body">
+        <div class="eyebrow">For you</div>
+        <h1>Things I <em>love</em><br />about you</h1>
+        <ul class="love-list">
+          <li><span>♥</span><span>Your Eyes, sahi batau teri ankhe dekhne se phele brown muje sirf color lagtha tha</span></li>
+          <li><span>♥</span><span>Your smile, ohho inti pyari mera tho dil aajta h</span></li>
+          <li><span>♥</span><span>Mere har bure joke m bhi has deti h.</span></li>
+          <li><span>♥</span><span>Your hair, ohho favourite</span></li>
+          <li><span>♥</span><span>Tere expressions, are baaprhe </span></li>
+          <li><span>♥</span><span>or jb hasthe hasthe tu blush krti h na..melts my heart</span></li>
+          <li><span>♥</span><span>full chota don personality</span></li>
+          <li><span>♥</span><span>ye tho bs abhi muje yahi yaad aara tha lekin lekin eshi 100 baate hogae</span></li>
+          <li><span>♥</span><span>I love you cutiepie</span></li>
+        </ul>
+      </div>
+      <button class="btn screen-footer" data-next>Keep going</button>
+    </section>
+
+    <!-- C: Memories -->
+    <section class="screen" data-step="2">
+      <div class="screen-body">
+        <div class="eyebrow">Our moments</div>
+        <h1>Memories <em>together</em></h1>
+        <p>Some of my favourite moments with you.</p>
+        <div class="gallery">
+          <div class="gallery-item"><img src="https://raw.githubusercontent.com/dummyrepo-sketch/images/main/WhatsApp%20Image%202026-06-13%20at%2014.01.07.jpeg" alt="Memory 1" /></div>
+          <div class="gallery-item"><img src="https://raw.githubusercontent.com/dummyrepo-sketch/images/main/WhatsApp%20Image%202026-06-13%20at%2014.01.08.jpeg" alt="Memory 2" /></div>
+          <div class="gallery-item"><img src="https://raw.githubusercontent.com/dummyrepo-sketch/images/main/WhatsApp%20Image%202026-06-13%20at%2014.01.16.jpeg" alt="Memory 3" /></div>
+          <div class="gallery-item"><img src="https://raw.githubusercontent.com/dummyrepo-sketch/images/main/WhatsApp%20Image%202026-06-13%20at%2014.04.07.jpeg" alt="Memory 4" /></div>
+        </div>
+      </div>
+      <button class="btn screen-footer" data-next>Next</button>
+    </section>
+
+    <!-- D: Letter -->
+    <section class="screen" data-step="3">
+      <div class="screen-body">
+        <div class="eyebrow">A letter</div>
+        <h1>Just for <em>you</em></h1>
+        <div class="letter">
+          <p>Hy cutiepie,</p>
+          <p>M ye boltha tho nhi pr m bhaut blessed hu ki tu mere sath h. Tu mere normal boring day ko jo special or extraordinary bana deti h na or humesha best time.</p>
+          <p>Jb bhi hum milthe m wahi kho jata hu fir time itni jaldi beet jata h pata nhi kese, ek tho bhagwan se bhi pange h na mere eshe time m time speed kr dete h. pr chalo koi nhi</p>
+          <p>On your birthday, I just want you to know — I love you Ananya 1000 ❤️</p>
+          <p class="sign">— Your Babydoll ❤️</p>
+        </div>
+      </div>
+      <button class="btn screen-footer" data-restart>surprise </button>
+    </section>
+
+  </div>
+
+  <div class="dots" id="dots"></div>
+
+  <script>
+    const screens = [...document.querySelectorAll(".screen")];
+    const dotsEl = document.getElementById("dots");
+    let current = 0;
+
+    screens.forEach((_, i) => {
+      const d = document.createElement("div");
+      d.className = "dot" + (i === 0 ? " active" : "");
+      dotsEl.appendChild(d);
+    });
+    const dots = [...dotsEl.children];
+
+    function goTo(index) {
+      screens[current].classList.remove("active");
+      dots[current].classList.remove("active");
+      current = index;
+      screens[current].classList.add("active");
+      dots[current].classList.add("active");
+
+    }
+
+    document.querySelectorAll("[data-next]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (current < screens.length - 1) goTo(current + 1);
+      });
+    });
+
+    document.querySelector("[data-restart]").addEventListener("click", () => {
+      window.location.href = "proposal.html";
+    });
+  </script>
+</body>
+</html>
+
